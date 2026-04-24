@@ -1,0 +1,6 @@
+node_modules/
+.env
+db/contacts.json
+db/page_views.json
+*.log
+.DS_Store

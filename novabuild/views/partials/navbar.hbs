@@ -1,0 +1,27 @@
+<!-- partials/navbar.hbs -->
+<nav class="navbar navbar-expand-lg" role="navigation" aria-label="Main navigation">
+  <div class="container">
+    <a class="navbar-brand" href="/">Nova<span>Build</span></a>
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navMenu"
+            aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+        <li class="nav-item">
+          <a class="nav-link{{#if (eq page 'home')}} active{{/if}}" href="/" aria-current="{{#if (eq page 'home')}}page{{/if}}">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link{{#if (eq page 'about')}} active{{/if}}" href="/about" aria-current="{{#if (eq page 'about')}}page{{/if}}">About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link{{#if (eq page 'contact')}} active{{/if}}" href="/contact" aria-current="{{#if (eq page 'contact')}}page{{/if}}">Contact</a>
+        </li>
+        <li class="nav-item ms-lg-2">
+          <a class="nav-link btn-nav-cta" href="/contact">Hire Me</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

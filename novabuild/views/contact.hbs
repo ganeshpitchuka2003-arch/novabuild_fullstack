@@ -1,0 +1,207 @@
+{{!-- views/contact.hbs --}}
+
+<!-- ── CONTACT HERO ── -->
+<section class="contact-hero-band" aria-label="Contact hero">
+  <div class="container text-center">
+    <span class="section-label">✦ Let's Connect</span>
+    <h1 class="contact-hero-title">Got a Project<br/>in <em>Mind?</em></h1>
+    <p class="contact-hero-sub">I'm available for freelance projects, collaborations, and full-time opportunities. Let's talk.</p>
+  </div>
+</section>
+
+<!-- ── CONTACT FORM + INFO ── -->
+<section class="contact-section" aria-labelledby="contact-heading">
+  <div class="container">
+    <div class="row g-5">
+
+      <!-- Info Card -->
+      <div class="col-lg-4">
+        <div class="contact-info-card">
+          <div class="availability-badge mb-4">
+            <span class="availability-dot"></span> Available for Work
+          </div>
+          <h3>Let's Build<br/>Together</h3>
+          <p>Reach out directly or fill the form — I respond within 24 hours.</p>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon"><i class="bi bi-envelope-fill"></i></div>
+            <div>
+              <div class="contact-detail-label">Email</div>
+              <div class="contact-detail-value">
+                <a href="mailto:ganeshpitchuka2003@gmail.com" style="color:inherit;text-decoration:none">ganeshpitchuka2003@gmail.com</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon"><i class="bi bi-geo-alt-fill"></i></div>
+            <div>
+              <div class="contact-detail-label">Location</div>
+              <div class="contact-detail-value">Hyderabad, Telangana, India</div>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon"><i class="bi bi-clock-fill"></i></div>
+            <div>
+              <div class="contact-detail-label">Working Hours</div>
+              <div class="contact-detail-value">Mon–Fri: 9am–6pm IST</div>
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <div class="contact-detail-label mb-2">Social</div>
+            <div class="contact-social-row">
+              <a href="https://github.com/ganeshpitchuka2003-arch" target="_blank" rel="noopener" class="c-social" aria-label="GitHub"><i class="bi bi-github"></i></a>
+              <a href="https://www.linkedin.com/in/pitchuka-venkata-sai-ganesh" target="_blank" rel="noopener" class="c-social" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+              <a href="#" class="c-social" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="col-lg-8">
+        <div class="form-wrapper">
+          <h2 id="contact-heading">Send a Message</h2>
+          <p>Fill in the details below and I'll get back to you as soon as possible.</p>
+
+          <!-- Success Banner -->
+          <div id="successBanner" class="success-banner" role="alert" aria-live="polite" style="display:none">
+            <i class="bi bi-check-circle-fill fs-5"></i>
+            <span>Message sent! I'll reply within 24 hours. Thank you 🎉</span>
+          </div>
+
+          <!-- Error Banner -->
+          <div id="errorBanner" class="error-banner" role="alert" aria-live="polite" style="display:none">
+            <i class="bi bi-exclamation-triangle-fill fs-5"></i>
+            <span id="errorMsg">Something went wrong. Please try again.</span>
+          </div>
+
+          <!-- Service Pills -->
+          <div class="mb-4">
+            <label class="form-label">What do you need? (optional)</label>
+            <div class="service-pills" id="servicePills" role="group" aria-label="Service options">
+              <button type="button" class="service-pill" data-service="Web Design"     onclick="togglePill(this)">Web Design</button>
+              <button type="button" class="service-pill" data-service="Frontend Dev"   onclick="togglePill(this)">Frontend Dev</button>
+              <button type="button" class="service-pill" data-service="Backend Dev"    onclick="togglePill(this)">Backend Dev</button>
+              <button type="button" class="service-pill" data-service="Full-Stack"     onclick="togglePill(this)">Full-Stack App</button>
+              <button type="button" class="service-pill" data-service="API Dev"        onclick="togglePill(this)">API Dev</button>
+              <button type="button" class="service-pill" data-service="Consultation"   onclick="togglePill(this)">Consultation</button>
+            </div>
+          </div>
+
+          <form id="contactForm" novalidate>
+            <div class="row g-4">
+
+              <div class="col-sm-6">
+                <label for="name" class="form-label">Full Name <span aria-hidden="true" style="color:var(--accent)">*</span></label>
+                <input type="text" id="name" name="name" class="form-control"
+                       placeholder="Ravi Kumar" required minlength="2" autocomplete="name"/>
+                <div class="invalid-feedback">Please enter your name (min 2 chars).</div>
+              </div>
+
+              <div class="col-sm-6">
+                <label for="email" class="form-label">Email Address <span aria-hidden="true" style="color:var(--accent)">*</span></label>
+                <input type="email" id="email" name="email" class="form-control"
+                       placeholder="ravi@example.com" required autocomplete="email"/>
+                <div class="invalid-feedback">Please enter a valid email address.</div>
+              </div>
+
+              <div class="col-sm-6">
+                <label for="subject" class="form-label">Subject</label>
+                <select id="subject" name="subject" class="form-select">
+                  <option value="General">General Enquiry</option>
+                  <option value="Project">New Project</option>
+                  <option value="Freelance">Freelance Work</option>
+                  <option value="Collaboration">Collaboration</option>
+                  <option value="Job">Job Opportunity</option>
+                </select>
+              </div>
+
+              <div class="col-sm-6">
+                <label for="budget" class="form-label">Budget Range</label>
+                <select id="budget" name="budget" class="form-select">
+                  <option value="">Prefer not to say</option>
+                  <option value="Under ₹10K">Under ₹10,000</option>
+                  <option value="₹10K–₹25K">₹10,000 – ₹25,000</option>
+                  <option value="₹25K–₹50K">₹25,000 – ₹50,000</option>
+                  <option value="₹50K+">₹50,000+</option>
+                </select>
+              </div>
+
+              <div class="col-12">
+                <label for="message" class="form-label">Message <span aria-hidden="true" style="color:var(--accent)">*</span></label>
+                <textarea id="message" name="message" class="form-control"
+                          rows="5" placeholder="Tell me about your project... (min 20 characters)"
+                          required minlength="20"
+                          oninput="updateCount(this)"></textarea>
+                <div class="char-count"><span id="charCount">0</span> / 20 min characters</div>
+                <div class="invalid-feedback">Message must be at least 20 characters.</div>
+              </div>
+
+              <div class="col-12">
+                <button type="submit" id="submitBtn" class="btn-submit">
+                  <span id="btnIcon"><i class="bi bi-send-fill me-1"></i></span>
+                  <span class="spinner-border spinner-border-sm" id="btnSpinner" style="display:none" role="status" aria-hidden="true"></span>
+                  <span id="btnText">Send Message</span>
+                </button>
+              </div>
+
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section class="faq-section" aria-labelledby="faq-heading">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-label">✦ Common Questions</span>
+      <h2 class="section-title" id="faq-heading">FAQ</h2>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        {{#each faqs}}
+        <div class="faq-item" role="listitem">
+          <div class="faq-question" onclick="toggleFaq(this)" role="button" tabindex="0"
+               aria-expanded="false" aria-controls="faq-answer-{{@index}}">
+            {{q}}
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </div>
+          <div class="faq-answer" id="faq-answer-{{@index}}">{{a}}</div>
+        </div>
+        {{/each}}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── LOCATION ── -->
+<section class="location-section" aria-label="Location">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-4">
+        <span style="font-size:.73rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:.6rem">✦ Location</span>
+        <h3 style="font-size:2rem;font-weight:800;color:var(--cream);margin-bottom:1rem">Based in<br/>Hyderabad, India</h3>
+        <p style="color:rgba(245,242,235,.5);font-size:.92rem;line-height:1.7">Available for remote work worldwide and in-person meetings in Hyderabad, Telangana.</p>
+        <div class="mt-4">
+          <div class="location-card">
+            <h4>🕐 Working Hours</h4>
+            <p>Monday – Friday: 9am – 6pm IST<br/>Saturday: 10am – 2pm IST</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-8">
+        <div class="map-placeholder" role="img" aria-label="Map showing Hyderabad, India">
+          <i class="bi bi-map-fill" aria-hidden="true"></i>
+          <p style="font-size:.9rem;color:rgba(245,242,235,.3)">Hyderabad, Telangana, India</p>
+          <p style="font-size:.78rem;color:rgba(245,242,235,.2)">📍 17.3850° N, 78.4867° E</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
